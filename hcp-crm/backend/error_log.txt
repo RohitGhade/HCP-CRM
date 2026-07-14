@@ -1,0 +1,1180 @@
+
+--- ERROR on POST http://localhost:8000/api/agent/chat ---
+Traceback (most recent call last):
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\routers\agent.py", line 13, in chat
+    final_state = run_agent_turn(
+                  ^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 196, in run_agent_turn
+    final_state = app_graph.invoke(initial_state)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1560, in invoke
+    for chunk in self.stream(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1298, in stream
+    for _ in runner.tick(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\runner.py", line 56, in tick
+    run_with_retry(t, retry_policy)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\retry.py", line 29, in run_with_retry
+    task.proc.invoke(task.input, config)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 409, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 183, in invoke
+    ret = context.run(self.func, input, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 44, in classify_intent_node
+    result = call_json(
+             ^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\llm.py", line 48, in call_json
+    response = client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\resources\chat\completions.py", line 462, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1284, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1071, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.AuthenticationError: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+
+
+--- ERROR on POST http://localhost:8000/api/agent/chat ---
+Traceback (most recent call last):
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\routers\agent.py", line 13, in chat
+    final_state = run_agent_turn(
+                  ^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 196, in run_agent_turn
+    final_state = app_graph.invoke(initial_state)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1560, in invoke
+    for chunk in self.stream(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1298, in stream
+    for _ in runner.tick(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\runner.py", line 56, in tick
+    run_with_retry(t, retry_policy)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\retry.py", line 29, in run_with_retry
+    task.proc.invoke(task.input, config)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 409, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 183, in invoke
+    ret = context.run(self.func, input, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 44, in classify_intent_node
+    result = call_json(
+             ^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\llm.py", line 48, in call_json
+    response = client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\resources\chat\completions.py", line 462, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1284, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1071, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.AuthenticationError: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+
+
+--- ERROR on POST http://localhost:8000/api/agent/chat ---
+Traceback (most recent call last):
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\routers\agent.py", line 13, in chat
+    final_state = run_agent_turn(
+                  ^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 196, in run_agent_turn
+    final_state = app_graph.invoke(initial_state)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1560, in invoke
+    for chunk in self.stream(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1298, in stream
+    for _ in runner.tick(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\runner.py", line 56, in tick
+    run_with_retry(t, retry_policy)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\retry.py", line 29, in run_with_retry
+    task.proc.invoke(task.input, config)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 409, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 183, in invoke
+    ret = context.run(self.func, input, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 44, in classify_intent_node
+    result = call_json(
+             ^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\llm.py", line 48, in call_json
+    response = client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\resources\chat\completions.py", line 462, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1284, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1071, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.AuthenticationError: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+
+
+--- ERROR on POST http://localhost:8000/api/agent/chat ---
+Traceback (most recent call last):
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\routers\agent.py", line 13, in chat
+    final_state = run_agent_turn(
+                  ^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 196, in run_agent_turn
+    final_state = app_graph.invoke(initial_state)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1560, in invoke
+    for chunk in self.stream(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1298, in stream
+    for _ in runner.tick(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\runner.py", line 56, in tick
+    run_with_retry(t, retry_policy)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\retry.py", line 29, in run_with_retry
+    task.proc.invoke(task.input, config)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 409, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 183, in invoke
+    ret = context.run(self.func, input, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 44, in classify_intent_node
+    result = call_json(
+             ^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\llm.py", line 48, in call_json
+    response = client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\resources\chat\completions.py", line 462, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1284, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1071, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.AuthenticationError: Error code: 401 - {'error': {'message': 'Invalid API Key', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}
+
+
+--- ERROR on POST http://localhost:8000/api/agent/chat ---
+Traceback (most recent call last):
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\routers\agent.py", line 13, in chat
+    final_state = run_agent_turn(
+                  ^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 196, in run_agent_turn
+    final_state = app_graph.invoke(initial_state)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1560, in invoke
+    for chunk in self.stream(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1298, in stream
+    for _ in runner.tick(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\runner.py", line 56, in tick
+    run_with_retry(t, retry_policy)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\retry.py", line 29, in run_with_retry
+    task.proc.invoke(task.input, config)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 409, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 183, in invoke
+    ret = context.run(self.func, input, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 44, in classify_intent_node
+    result = call_json(
+             ^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\llm.py", line 48, in call_json
+    response = client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\resources\chat\completions.py", line 462, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1284, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1071, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': 'The model `gemma2-9b-it` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+
+
+--- ERROR on POST http://localhost:8000/api/agent/chat ---
+Traceback (most recent call last):
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\routers\agent.py", line 13, in chat
+    final_state = run_agent_turn(
+                  ^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 196, in run_agent_turn
+    final_state = app_graph.invoke(initial_state)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1560, in invoke
+    for chunk in self.stream(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1298, in stream
+    for _ in runner.tick(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\runner.py", line 56, in tick
+    run_with_retry(t, retry_policy)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\retry.py", line 29, in run_with_retry
+    task.proc.invoke(task.input, config)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 409, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 183, in invoke
+    ret = context.run(self.func, input, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 44, in classify_intent_node
+    result = call_json(
+             ^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\llm.py", line 48, in call_json
+    response = client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\resources\chat\completions.py", line 462, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1284, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1071, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': 'The model `gemma2-9b-it` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+
+
+--- ERROR on POST http://localhost:8000/api/agent/chat ---
+Traceback (most recent call last):
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\routers\agent.py", line 13, in chat
+    final_state = run_agent_turn(
+                  ^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 196, in run_agent_turn
+    final_state = app_graph.invoke(initial_state)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1560, in invoke
+    for chunk in self.stream(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1298, in stream
+    for _ in runner.tick(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\runner.py", line 56, in tick
+    run_with_retry(t, retry_policy)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\retry.py", line 29, in run_with_retry
+    task.proc.invoke(task.input, config)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 409, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 183, in invoke
+    ret = context.run(self.func, input, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 44, in classify_intent_node
+    result = call_json(
+             ^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\llm.py", line 48, in call_json
+    response = client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\resources\chat\completions.py", line 462, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1284, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1071, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': 'The model `gemma2-9b-it` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+
+
+--- ERROR on POST http://localhost:8000/api/agent/chat ---
+Traceback (most recent call last):
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\routers\agent.py", line 13, in chat
+    final_state = run_agent_turn(
+                  ^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 196, in run_agent_turn
+    final_state = app_graph.invoke(initial_state)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1560, in invoke
+    for chunk in self.stream(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1298, in stream
+    for _ in runner.tick(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\runner.py", line 56, in tick
+    run_with_retry(t, retry_policy)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\retry.py", line 29, in run_with_retry
+    task.proc.invoke(task.input, config)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 409, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 183, in invoke
+    ret = context.run(self.func, input, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 44, in classify_intent_node
+    result = call_json(
+             ^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\llm.py", line 48, in call_json
+    response = client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\resources\chat\completions.py", line 462, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1284, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1071, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': 'The model `gemma2-9b-it` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+
+
+--- ERROR on POST http://localhost:8000/api/agent/chat ---
+Traceback (most recent call last):
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\routers\agent.py", line 13, in chat
+    final_state = run_agent_turn(
+                  ^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 196, in run_agent_turn
+    final_state = app_graph.invoke(initial_state)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1560, in invoke
+    for chunk in self.stream(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1298, in stream
+    for _ in runner.tick(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\runner.py", line 56, in tick
+    run_with_retry(t, retry_policy)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\retry.py", line 29, in run_with_retry
+    task.proc.invoke(task.input, config)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 409, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 183, in invoke
+    ret = context.run(self.func, input, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 44, in classify_intent_node
+    result = call_json(
+             ^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\llm.py", line 48, in call_json
+    response = client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\resources\chat\completions.py", line 462, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1284, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1071, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': 'The model `gemma2-9b-it` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+
+
+--- ERROR on POST http://localhost:8000/api/agent/chat ---
+Traceback (most recent call last):
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\routers\agent.py", line 13, in chat
+    final_state = run_agent_turn(
+                  ^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 196, in run_agent_turn
+    final_state = app_graph.invoke(initial_state)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1560, in invoke
+    for chunk in self.stream(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1298, in stream
+    for _ in runner.tick(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\runner.py", line 56, in tick
+    run_with_retry(t, retry_policy)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\retry.py", line 29, in run_with_retry
+    task.proc.invoke(task.input, config)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 409, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 183, in invoke
+    ret = context.run(self.func, input, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 44, in classify_intent_node
+    result = call_json(
+             ^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\llm.py", line 48, in call_json
+    response = client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\resources\chat\completions.py", line 462, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1284, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1071, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': 'The model `gemma2-9b-it` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+
+
+--- ERROR on POST http://localhost:8000/api/agent/chat ---
+Traceback (most recent call last):
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\routers\agent.py", line 13, in chat
+    final_state = run_agent_turn(
+                  ^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 196, in run_agent_turn
+    final_state = app_graph.invoke(initial_state)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1560, in invoke
+    for chunk in self.stream(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1298, in stream
+    for _ in runner.tick(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\runner.py", line 56, in tick
+    run_with_retry(t, retry_policy)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\retry.py", line 29, in run_with_retry
+    task.proc.invoke(task.input, config)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 409, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 183, in invoke
+    ret = context.run(self.func, input, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 44, in classify_intent_node
+    result = call_json(
+             ^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\llm.py", line 48, in call_json
+    response = client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\resources\chat\completions.py", line 462, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1284, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1071, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': 'The model `gemma2-9b-it` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+
+
+--- ERROR on POST http://localhost:8000/api/agent/chat ---
+Traceback (most recent call last):
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\routers\agent.py", line 13, in chat
+    final_state = run_agent_turn(
+                  ^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 196, in run_agent_turn
+    final_state = app_graph.invoke(initial_state)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1560, in invoke
+    for chunk in self.stream(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1298, in stream
+    for _ in runner.tick(
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\runner.py", line 56, in tick
+    run_with_retry(t, retry_policy)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\pregel\retry.py", line 29, in run_with_retry
+    task.proc.invoke(task.input, config)
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 409, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\langgraph\utils\runnable.py", line 183, in invoke
+    ret = context.run(self.func, input, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 44, in classify_intent_node
+    result = call_json(
+             ^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\llm.py", line 48, in call_json
+    response = client.chat.completions.create(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\resources\chat\completions.py", line 462, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1284, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\venv\Lib\site-packages\groq\_base_client.py", line 1071, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': 'The model `gemma2-9b-it` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}
+
+
+--- ERROR on POST http://localhost:8000/api/agent/chat ---
+Traceback (most recent call last):
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\routers\agent.py", line 13, in chat
+    final_state = run_agent_turn(
+                  ^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 196, in run_agent_turn
+    final_state = app_graph.invoke(initial_state)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1560, in invoke
+    for chunk in self.stream(
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1298, in stream
+    for _ in runner.tick(
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\langgraph\pregel\runner.py", line 56, in tick
+    run_with_retry(t, retry_policy)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\langgraph\pregel\retry.py", line 29, in run_with_retry
+    task.proc.invoke(task.input, config)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\langgraph\utils\runnable.py", line 409, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\langgraph\utils\runnable.py", line 183, in invoke
+    ret = context.run(self.func, input, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 44, in classify_intent_node
+    result = call_json(
+             ^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\llm.py", line 40, in call_json
+    client = get_client()
+             ^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\llm.py", line 24, in get_client
+    _client = Groq(api_key=settings.groq_api_key)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\groq\_client.py", line 99, in __init__
+    super().__init__(
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\groq\_base_client.py", line 843, in __init__
+    self._client = http_client or SyncHttpxClientWrapper(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\groq\_base_client.py", line 741, in __init__
+    super().__init__(**kwargs)
+TypeError: Client.__init__() got an unexpected keyword argument 'proxies'
+
+
+--- ERROR on POST http://localhost:8000/api/agent/chat ---
+Traceback (most recent call last):
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\middleware\errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\routing.py", line 715, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\routing.py", line 735, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\_exception_handler.py", line 62, in wrapped_app
+    raise exc
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\_exception_handler.py", line 51, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\fastapi\routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\fastapi\routing.py", line 214, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\starlette\concurrency.py", line 39, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\routers\agent.py", line 13, in chat
+    final_state = run_agent_turn(
+                  ^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 196, in run_agent_turn
+    final_state = app_graph.invoke(initial_state)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1560, in invoke
+    for chunk in self.stream(
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\langgraph\pregel\__init__.py", line 1298, in stream
+    for _ in runner.tick(
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\langgraph\pregel\runner.py", line 56, in tick
+    run_with_retry(t, retry_policy)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\langgraph\pregel\retry.py", line 29, in run_with_retry
+    task.proc.invoke(task.input, config)
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\langgraph\utils\runnable.py", line 409, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\langgraph\utils\runnable.py", line 183, in invoke
+    ret = context.run(self.func, input, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\graph.py", line 44, in classify_intent_node
+    result = call_json(
+             ^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\llm.py", line 40, in call_json
+    client = get_client()
+             ^^^^^^^^^^^^
+  File "C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend\app\agent\llm.py", line 24, in get_client
+    _client = Groq(api_key=settings.groq_api_key)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\groq\_client.py", line 99, in __init__
+    super().__init__(
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\groq\_base_client.py", line 843, in __init__
+    self._client = http_client or SyncHttpxClientWrapper(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\santo\PycharmProjects\pythonProject\venv\Lib\site-packages\groq\_base_client.py", line 741, in __init__
+    super().__init__(**kwargs)
+TypeError: Client.__init__() got an unexpected keyword argument 'proxies'
+

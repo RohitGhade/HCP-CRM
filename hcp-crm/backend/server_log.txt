@@ -1,0 +1,35 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260712000915
+Username: ROHIT\santo
+RunAs User: ROHIT\santo
+Configuration Name: 
+Machine: ROHIT (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\santo\AppData\Local\Programs\Microsoft VS Code\fc3def6774\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 28420
+PSVersion: 5.1.26100.6725
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.6725
+BuildVersion: 10.0.26100.6725
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is server_log.txt
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5csanto\x5cDesktop\x5chcp-crm\x5chcp-crm\x5cbackendPS C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend> ]633;B
+PS>uvicorn app.main:app --reload --port 8000
+
+PS>TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5csanto\x5cDesktop\x5chcp-crm\x5chcp-crm\x5cbackendPS C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend> ]633;B
+PS>npm run dev
+
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5csanto\x5cDesktop\x5chcp-crm\x5chcp-crm\x5cbackendPS C:\Users\santo\Desktop\hcp-crm\hcp-crm\backend> ]633;B
+PS>venv\Scripts\activate
+Start-Transcript -Path server_log.txt
+uvicorn app.main:app --reload --port 8000
+**********************
+Windows PowerShell transcript end
+End time: 20260712001127
+**********************
